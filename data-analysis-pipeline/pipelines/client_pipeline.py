@@ -10,17 +10,17 @@ import yaml
 from pathlib import Path
 
 # Services
-from data_analysis_template.services.data_preprocessing.loader import load_csv
-from data_analysis_template.services.data_cleaning.cleaner import clean_data
-from data_analysis_template.services.feature_engineering.features import create_features
-from data_analysis_template.services.analysis.analysis_tools import run_analysis
-from data_analysis_template.services.visualization.viz import generate_plots
-from data_analysis_template.services.reporting.report_generator import generate_report
-from data_analysis_template.services.reporting.storytelling import generate_storytelling_report
+from data_analysis_pipeline.services.data_preprocessing.loader import load_csv
+from data_analysis_pipeline.services.data_cleaning.cleaner import clean_data
+from data_analysis_pipeline.services.feature_engineering.features import create_features
+from data_analysis_pipeline.services.analysis.analysis_tools import run_analysis
+from data_analysis_pipeline.services.visualization.viz import generate_plots
+from data_analysis_pipeline.services.reporting.report_generator import generate_report
+from data_analysis_pipeline.services.reporting.storytelling import generate_storytelling_report
 
 # Utilities
-from data_analysis_template.services.utils.logger import setup_logger
-from data_analysis_template.services.utils.artifact import create_artifact_folder
+from data_analysis_pipeline.services.utils.logger import setup_logger
+from data_analysis_pipeline.services.utils.artifact import create_artifact_folder
 
 
 def run_client_pipeline(data_path: str, artifacts_root: str = "artifacts", config_path: str = "configs/config.yaml") -> Path:
