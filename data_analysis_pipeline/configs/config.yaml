@@ -1,0 +1,378 @@
+# =============================================================================
+# Data Analysis Pipeline Configuration
+# =============================================================================
+# All pipeline behavior is controlled here - no code changes needed.
+# Edit this file to customize the pipeline for any dataset or business need.
+# =============================================================================
+
+pipeline:
+  name: "generic_data_analysis"
+  version: "1.0.0"
+  description: "Generic data analysis pipeline for any tabular dataset"
+
+# =============================================================================
+# DATA INPUT/OUTPUT
+# =============================================================================
+data:
+  # Default input path (can be overridden via CLI)
+  input_path: "data/raw/sample_data.csv"
+  
+  # Output directory for all artifacts
+  output_dir: "artifacts"
+  
+  # Subfolders to create in each artifact run
+  artifact_subfolders:
+    - "data/raw"
+    - "data/processed"
+    - "figures"
+    - "models"
+    - "reports"
+    - "logs"
+  
+  # File naming patterns
+  file_names:
+    processed_data: "processed_data.csv"
+    final_report: "final_report.md"
+    storytelling_report: "storytelling_report.md"
+    metadata: "metadata.json"
+    analysis_results: "analysis_results.json"
+    log_file: "pipeline.log"
+
+# =============================================================================
+# DATA PREPROCESSING
+# =============================================================================
+data_preprocessing:
+  # Remove duplicate rows
+  drop_duplicates: true
+  
+  # How to fill missing numeric values: "mean", "median", "zero"
+  fill_numeric: "median"
+  
+  # How to fill missing categorical values: "mode", "missing"
+  fill_categorical: "mode"
+  
+  # Drop columns with more than this fraction of missing values (0.0-1.0)
+  drop_missing_threshold: 0.5
+  
+  # Outlier removal (optional)
+  remove_outliers: false
+  outlier_method: "iqr"  # "iqr" or "zscore"
+  outlier_multiplier: 1.5  # IQR multiplier or Z-score threshold
+
+# =============================================================================
+# FEATURE ENGINEERING
+# =============================================================================
+feature_engineering:
+  # Enable/disable feature engineering entirely
+  enabled: true
+  
+  # Create time-based features from date column
+  create_date_features: true
+  date_features:
+    - "year"
+    - "month"
+    - "day"
+    - "dayofweek"
+    - "quarter"
+    - "is_weekend"
+  
+  # Create log transforms for skewed numeric columns
+  create_log_transforms: true
+  log_transform_threshold: 1.0  # Skewness threshold for applying log
+  
+  # Create binned features for numeric columns
+  create_bins: true
+  bin_strategy: "qcut"  # "qcut" (quantile) or "cut" (equal width)
+  num_bins: 4  # Number of bins for qcut
+  
+  # One-hot encode categorical variables
+  one_hot_encode: true
+  max_categories_for_encoding: 10  # Only encode if unique values <= this
+  
+  # Create aggregation features
+  create_aggregations: true
+  aggregation_functions:
+    - "mean"
+    - "sum"
+    - "count"
+    - "min"
+    - "max"
+
+# =============================================================================
+# ANALYSIS SETTINGS
+# =============================================================================
+analysis:
+  # Correlation analysis
+  correlation_threshold: 0.7  # Minimum |r| to flag as "high correlation"
+  
+  # Generate automated insights
+  generate_insights: true
+  
+  # KPI detection keywords (columns containing these are treated as metrics)
+  kpi_keywords:
+    - "revenue"
+    - "sales"
+    - "profit"
+    - "cost"
+    - "price"
+    - "amount"
+    - "value"
+    - "quantity"
+    - "score"
+    - "rating"
+    - "performance"
+    - "salary"
+    - "bonus"
+    - "budget"
+  
+  # Columns to exclude from KPI detection
+  exclude_from_kpi:
+    - "id"
+    - "index"
+    - "key"
+    - "code"
+    - "num"
+  
+  # Segment analysis
+  segment_analysis:
+    enabled: true
+    max_categories: 20  # Skip categorical columns with more unique values
+    min_variance_explained: 0.1  # Only report segments explaining >= this variance
+  
+  # Statistical tests
+  statistical_tests:
+    enabled: true
+    significance_level: 0.05  # Alpha for hypothesis tests
+
+# =============================================================================
+# VISUALIZATION SETTINGS
+# =============================================================================
+visualization:
+  # Matplotlib/Seaborn style
+  style: "whitegrid"  # Options: whitegrid, darkgrid, white, dark
+  
+  # Figure settings
+  figure:
+    dpi: 150
+    figsize_width: 10
+    figsize_height: 6
+    bbox_inches: "tight"
+  
+  # Which plots to generate
+  plots:
+    distribution: true
+    boxplot: true
+    countplot: true
+    correlation_heatmap: true
+    summary_table: true
+    time_series: true
+  
+  # Limits
+  max_numeric_plots: 5  # Max distribution/box plots for numeric columns
+  max_categorical_plots: 5  # Max count plots for categorical columns
+  max_figures: 15  # Total max figures
+  
+  # Colors
+  colors:
+    primary: "steelblue"
+    secondary: "coral"
+    heatmap_cmap: "coolwarm"
+
+# =============================================================================
+# REPORTING SETTINGS
+# =============================================================================
+reporting:
+  # Include sections in reports
+  sections:
+    executive_summary: true
+    data_quality: true
+    summary_statistics: true
+    segment_analysis: true
+    correlations: true
+    recommendations: true
+    next_steps: true
+  
+  # Report customization
+  customization:
+    # Default company name (can be overridden via CLI)
+    default_company: "Organization"
+    
+    # Default project name
+    default_project: "Data Analysis"
+    
+    # Include data tables in markdown
+    include_data_tables: true
+    
+    # Max rows in categorical value tables
+    max_category_rows: 10
+  
+  # Recommendations settings
+  recommendations:
+    max_recommendations: 5
+    include_data_quality_recommendations: true
+    include_segment_recommendations: true
+    include_correlation_recommendations: true
+  
+  # Storytelling report settings
+  storytelling:
+    enabled: true
+    include_action_plan: true
+    include_visual_evidence: true
+    max_insights: 8
+    max_figures_in_report: 8
+
+# =============================================================================
+# LOGGING SETTINGS
+# =============================================================================
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # Log format
+  format: "%(asctime)s [%(levelname)s] %(message)s"
+  
+  # Log to console
+  console_output: true
+  
+  # Log to file
+  file_output: true
+  
+  # Save pipeline metadata
+  save_metadata: true
+
+# =============================================================================
+# PERFORMANCE SETTINGS
+# =============================================================================
+performance:
+  # Chunk size for large files (0 = load all at once)
+  chunk_size: 0
+  
+  # Cache intermediate results
+  cache_enabled: false
+  
+  # Parallel processing (for large datasets)
+  parallel_enabled: false
+  num_workers: 4
+
+# =============================================================================
+# NOTIFICATIONS (Email & Telegram)
+# =============================================================================
+notifications:
+  # Enable/disable notifications
+  enabled: false
+
+  # Email notifications
+  email:
+    enabled: false
+    # SMTP configuration
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    smtp_user: "your_email@gmail.com"
+    smtp_password: "your_app_password"  # Use app password, not regular password
+    use_tls: true
+    # Sender info
+    from_email: "analytics@company.com"
+    from_name: "Data Analytics Pipeline"
+    # Recipients
+    recipients:
+      - "stakeholder1@company.com"
+      - "stakeholder2@company.com"
+    # When to send emails
+    triggers:
+      on_pipeline_start: false
+      on_pipeline_completion: true
+      on_pipeline_failure: true
+      on_quality_threshold_breach: true
+      on_anomaly_detected: false
+      on_roi_milestone: false
+    # Quality threshold for alerts
+    quality_thresholds:
+      missing_data_pct: 10
+      duplicate_pct: 5
+      anomaly_rate_pct: 5
+
+  # Telegram bot notifications
+  telegram:
+    enabled: false
+    # Bot configuration (get from @BotFather)
+    bot_token: "YOUR_BOT_TOKEN_HERE"
+    # Chat IDs to notify (can be group or individual)
+    chat_ids:
+      - "123456789"  # Replace with actual chat ID
+      - "-987654321"  # Negative for groups
+    # When to send Telegram messages
+    triggers:
+      on_pipeline_start: false
+      on_pipeline_completion: true
+      on_pipeline_failure: true
+      on_quality_threshold_breach: true
+      on_anomaly_detected: false
+      on_roi_milestone: false
+    # Include analysis summary in notification
+    include_summary: true
+    include_key_metrics: true
+    max_insights_in_message: 5
+
+  # ROI milestone notifications
+  roi_milestones:
+    enabled: false
+    milestones_pct: [100, 200, 500, 1000]  # Notify when ROI reaches these %
+
+# =============================================================================
+# TELEGRAM ANALYTICS BOT (Interactive Query Bot)
+# =============================================================================
+telegram_bot:
+  # Enable the interactive analytics bot
+  enabled: false
+  
+  # Bot token from @BotFather
+  bot_token: "${TELEGRAM_BOT_TOKEN}"
+  
+  # Authorized chat IDs (empty = allow all)
+  authorized_chats: []
+  
+  # Rate limiting (messages per minute)
+  rate_limit: 30
+  
+  # Data access
+  data_path: "artifacts/latest/analysis_results.json"
+  metadata_path: "artifacts/latest/metadata.json"
+  
+  # Response settings
+  max_kpis_in_response: 10
+  max_insights_in_response: 10
+  max_recommendations_in_response: 5
+  include_charts: false  # Set to true to send chart images
+
+# =============================================================================
+# BUSINESS CONTEXT (Default values - can be overridden via CLI)
+# =============================================================================
+business_context:
+  company: "Your Organization"
+  project: "Data Analysis Project"
+  author: "Data Analytics Team"
+  contact: "analytics@company.com"
+
+# =============================================================================
+# COLUMN MAPPINGS (Optional - for standardized column handling)
+# =============================================================================
+# Map your column names to standard names for consistent analysis
+# Leave empty to use original column names
+column_mappings: {}
+# Example:
+#   "order_amt": "revenue"
+#   "cust_id": "customer_id"
+#   "txn_date": "transaction_date"
+
+# =============================================================================
+# CUSTOM METRICS (Optional - define business-specific calculations)
+# =============================================================================
+# Define custom calculations to include in reports
+custom_metrics: {}
+# Example:
+#   profit_margin:
+#     formula: "(revenue - cost) / revenue * 100"
+#     display: "Profit Margin (%)"
+#   avg_order_value:
+#     formula: "revenue / num_orders"
+#     display: "Average Order Value"

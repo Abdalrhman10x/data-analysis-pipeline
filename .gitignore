@@ -21,4 +21,4 @@ dist/
 
 # Logs and artifacts
 *.log
-data_analysis_template/artifacts/
+data_analysis_pipeline/artifacts/
